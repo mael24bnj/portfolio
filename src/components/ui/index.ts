@@ -1,4 +1,6 @@
 export { BrandIcon } from './BrandIcon'
+export { CvButton } from './CvButton'
+export { EmailActions } from './EmailActions'
 export { ModeSwitch } from './ModeSwitch'
 export { Portrait } from './Portrait'
 export { Tag } from './Tag'

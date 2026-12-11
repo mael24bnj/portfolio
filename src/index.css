@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 
 /* Charte « Notebook vivant » : la page se lit comme un notebook Python.
+   Fond ardoise (plus de noir pur), cellules détachées par des filets discrets.
    L'accent dépend du profil affiché (Dev IA = vert, Data = ambre). */
 
 /* Propriétés enregistrées : l'accent glisse d'une couleur à l'autre au changement de mode,
@@ -25,13 +26,15 @@
   transition:
     --accent 0.6s ease,
     --accent-2 0.6s ease;
-  --ink: #0c110e;
-  --cell: #121a15;
-  --cell-raised: #16201a;
-  --rule: #24312a;
-  --paper: #d7e4da;
-  --muted: #93a79a;
-  --prompt: #7a8f81;
+  /* Ardoise sombre légèrement teintée de bleu-vert */
+  --ink: #161c22;
+  --ink-deep: #11161b;
+  --cell: #1e252d;
+  --cell-raised: #27303a;
+  --rule: #34404c;
+  --paper: #e6ece8;
+  --muted: #a9b6b0;
+  --prompt: #8a9a93;
   --green: #3ddc97;
   --amber: #ffb547;
   --accent: var(--green);
@@ -49,6 +52,7 @@
   --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
 
   --color-ink: var(--ink);
+  --color-ink-deep: var(--ink-deep);
   --color-cell: var(--cell);
   --color-cell-raised: var(--cell-raised);
   --color-rule: var(--rule);
@@ -64,13 +68,23 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-ink font-sans text-paper antialiased;
+    @apply font-sans text-paper antialiased;
     margin: 0;
     min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.7;
+    background-color: var(--ink);
+    /* Lueur très légère de l'accent en haut de page, puis l'ardoise. */
+    background-image:
+      radial-gradient(70rem 36rem at 12% -8%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 62%),
+      radial-gradient(60rem 40rem at 100% 0%, rgb(120 150 190 / 0.07), transparent 60%),
+      linear-gradient(180deg, #1a2129 0%, var(--ink) 38rem);
+    background-repeat: no-repeat;
   }
 
   ::selection {
@@ -92,6 +106,109 @@
 }
 
 @layer components {
+  /* Boutons : légère élévation au survol, enfoncement au clic. */
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2.5 font-mono text-sm leading-tight font-medium whitespace-nowrap select-none sm:min-h-10;
+    transition:
+      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      background-color 0.2s ease,
+      filter 0.2s ease;
+  }
+  .btn:active {
+    transform: translateY(0) scale(0.97);
+  }
+  .btn-primary {
+    @apply bg-accent text-ink;
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.18) inset;
+  }
+  .btn-primary:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.18) inset,
+      0 10px 24px -10px color-mix(in srgb, var(--accent) 70%, transparent);
+  }
+  .btn-ghost {
+    @apply border border-rule bg-cell/70 text-paper;
+  }
+  .btn-ghost:hover {
+    @apply border-accent text-accent;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px -14px color-mix(in srgb, var(--accent) 80%, transparent);
+  }
+  .btn-icon {
+    @apply grid size-11 place-items-center rounded-md border border-rule bg-cell/70 text-muted sm:size-10;
+    transition:
+      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.2s ease,
+      color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .btn-icon:hover {
+    @apply border-accent text-accent;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px -14px color-mix(in srgb, var(--accent) 80%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn:hover,
+    .btn-icon:hover,
+    .btn:active {
+      transform: none;
+    }
+  }
+
+  /* Badge de compétence ou d'outil : la couleur réagit au survol (pas de transform,
+     framer-motion pilote déjà la position des badges animés). */
+  .chip {
+    @apply rounded border border-rule bg-cell-raised px-2 py-0.5 font-mono text-xs leading-5 text-paper/90;
+    transition:
+      border-color 0.2s ease,
+      color 0.2s ease,
+      background-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .chip:hover {
+    border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+    background-color: color-mix(in srgb, var(--accent) 10%, var(--cell-raised));
+    color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+
+  /* Carte de projet : ombre portée qui prend la couleur de l'accent au survol. */
+  .card-lift {
+    box-shadow: 0 18px 40px -30px rgb(0 0 0 / 0.9);
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .card-lift:hover {
+    box-shadow: 0 26px 60px -28px color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+
+  /* Texte courant aéré : paragraphes espacés, interligne généreux. */
+  .prose-notebook p + p {
+    margin-top: 1rem;
+  }
+
+  /* Barre de progression indéterminée pendant l'exécution d'une cellule */
+  .cell-progress {
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    background-size: 40% 100%;
+    background-repeat: no-repeat;
+    animation: cell-progress 0.9s linear infinite;
+  }
+  @keyframes cell-progress {
+    from {
+      background-position: -40% 0;
+    }
+    to {
+      background-position: 140% 0;
+    }
+  }
+
   /* Halo et cadre tournants de la photo, aux couleurs du mode actif */
   .portrait-halo,
   .portrait-ring {
@@ -105,7 +222,8 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .portrait-halo,
-    .portrait-ring {
+    .portrait-ring,
+    .cell-progress {
       animation: none;
     }
   }

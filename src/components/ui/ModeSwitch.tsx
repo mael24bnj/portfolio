@@ -7,7 +7,7 @@ const MODES: ProfileMode[] = ['dev_ia', 'data']
 /** Bascule entre le profil « Dev Python & IA » et le profil « Data Analyst ». */
 export function ModeSwitch({ size = 'md', layoutId }: { size?: 'sm' | 'md'; layoutId: string }) {
   const { mode, setMode } = useMode()
-  const pad = size === 'sm' ? 'px-2.5 py-1 text-xs' : 'px-3.5 py-1.5 text-sm'
+  const pad = size === 'sm' ? 'px-2.5 py-1.5 text-xs' : 'min-h-10 px-4 py-2 text-sm sm:min-h-0 sm:px-3.5 sm:py-1.5'
 
   return (
     <div role="radiogroup" aria-label="Profil affiché" className="inline-flex rounded-md border border-rule bg-cell p-0.5 font-mono">

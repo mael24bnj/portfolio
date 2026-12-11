@@ -16,12 +16,19 @@ export interface Profile {
   name: string
   handle: string
   photo: string
+  /** Phrase d'accroche à la 1re personne, lue en premier par un recruteur. */
+  intro: string
   search: string
   availability: string
+  rhythm: string
+  status: string
   location: string
   mobility: string
+  /** Un CV par profil : celui du profil affiché est proposé au téléchargement. */
+  cv: Record<ProfileMode, { url: string; fileName: string; label: string }>
   roles: Record<ProfileMode, string>
-  summaries: Record<ProfileMode, string>
+  /** Résumé en plusieurs paragraphes courts. */
+  summaries: Record<ProfileMode, string[]>
   qualities: Record<ProfileMode, string[]>
   links: ProfileLink[]
 }
@@ -54,6 +61,8 @@ export interface Project {
   title: string
   context: string
   metric?: { value: string; label: string }
+  /** Points clés mis en avant sur la carte et en tête du détail. */
+  highlights?: string[]
   points: string[]
   stack: string[]
   links?: { label: string; url: string }[]

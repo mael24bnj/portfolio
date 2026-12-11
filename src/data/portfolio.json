@@ -3,17 +3,40 @@
     "name": "Maël Benjamin",
     "handle": "mael_benjamin",
     "photo": "/mael-benjamin.webp",
-    "search": "Alternance 2 ans",
-    "availability": "immédiate — rythme d'alternance flexible",
+    "intro": "Je suis en formation Graduate Développeur IA chez Studi et je cherche une alternance de 2 ans pour développer en Python, intégrer l'IA générative et analyser des données.",
+    "search": "Alternance de 2 ans — Développeur Python / IA ou Data Analyst",
+    "availability": "Immédiate",
+    "rhythm": "4 jours en entreprise / 1 jour en formation (modulable)",
+    "status": "En formation chez Studi — Graduate Développeur IA (2026-2028)",
     "location": "Champagne-sur-Oise (95)",
     "mobility": "Île-de-France / Paris",
+    "cv": {
+      "dev_ia": {
+        "url": "/cv-mael-benjamin-dev-ia.pdf",
+        "fileName": "CV_Mael_Benjamin_Developpeur_Python_IA.pdf",
+        "label": "Dev IA"
+      },
+      "data": {
+        "url": "/cv-mael-benjamin-data.pdf",
+        "fileName": "CV_Mael_Benjamin_Data_Analyst.pdf",
+        "label": "Data"
+      }
+    },
     "roles": {
       "dev_ia": "Développeur Python & Intégration IA",
       "data": "Data Analyst"
     },
     "summaries": {
-      "dev_ia": "Étudiant en Graduate Développeur IA (STUDI CFA, 2026-2028), je recherche une alternance de 2 ans en développement Python et intégration d'IA générative. Je configure des agents IA (Claude Code, API Anthropic et OpenAI) et je les connecte à des services externes pour automatiser des tâches, et je maîtrise toute la chaîne d'une application : Python, API REST, PostgreSQL, JavaScript et déploiement. Mon année de BUT Science des Données m'a donné une vraie rigueur sur la donnée. Autonome, persévérant et attaché au concret, je rattache chaque compétence à un projet publié.",
-      "data": "Étudiant en Graduate Développeur IA (STUDI CFA, 2026-2028) après une première année de BUT Science des Données, je recherche une alternance de 2 ans en analyse de données. Je maîtrise la chaîne complète de la donnée : collecte, nettoyage et modélisation en SQL/PostgreSQL, analyse statistique en Python et R, puis restitution dans des tableaux de bord Metabase et Tableau. J'ai travaillé sur des données médicales réelles (CH Delafontaine) dans le respect du RGPD et sur des données publiques INSEE. Rigoureux, autonome et orienté résultats, je transforme des données brutes en indicateurs exploitables."
+      "dev_ia": [
+        "Je suis en formation Graduate Développeur IA chez Studi (2026-2028) et je recherche une alternance de 2 ans en développement Python et intégration d'IA générative.",
+        "Je configure des agents IA (Claude Code, API Anthropic et OpenAI) et je les connecte à des services externes pour automatiser des tâches. Je maîtrise toute la chaîne d'une application : Python, API REST, PostgreSQL, JavaScript et déploiement.",
+        "Mon année de BUT Science des Données m'a donné une vraie rigueur sur la donnée. Autonome, persévérant et attaché au concret, je rattache chaque compétence à un projet publié."
+      ],
+      "data": [
+        "Je suis en formation Graduate Développeur IA chez Studi (2026-2028), après une première année de BUT Science des Données, et je recherche une alternance de 2 ans en analyse de données.",
+        "Je maîtrise la chaîne complète de la donnée : collecte, nettoyage et modélisation en SQL/PostgreSQL, analyse statistique en Python et R, puis restitution dans des tableaux de bord Metabase et Tableau.",
+        "J'ai travaillé sur des données médicales réelles (CH Delafontaine) dans le respect du RGPD et sur des données publiques INSEE. Rigoureux, autonome et orienté résultats, je transforme des données brutes en indicateurs exploitables."
+      ]
     },
     "qualities": {
       "dev_ia": [
@@ -43,7 +66,7 @@
       {
         "kind": "email",
         "label": "E-mail",
-        "url": "mailto:maelbenjamin10@gmail.com",
+        "url": "https://mail.google.com/mail/?view=cm&fs=1&to=maelbenjamin10@gmail.com",
         "display": "maelbenjamin10@gmail.com"
       }
     ]
@@ -53,7 +76,7 @@
       "years": "2026 – 2028",
       "title": "Graduate Développeur IA",
       "school": "STUDI CFA",
-      "note": "Admis, en recherche d'alternance",
+      "note": "En formation chez Studi, en recherche d'alternance",
       "current": true
     },
     {
@@ -86,6 +109,7 @@
           "Claude API (Anthropic)",
           "OpenAI API",
           "Claude Code",
+          "skills sur mesure",
           "intégration d'API LLM",
           "agents IA",
           "prompt engineering",
@@ -113,6 +137,16 @@
           "requêtes HTTP",
           "protocole TCP/IP",
           "déploiement Netlify"
+        ]
+      },
+      {
+        "domain": "3D & interfaces",
+        "items": [
+          "Blender",
+          "modélisation 3D assistée par IA",
+          "optimisation de maps",
+          "Figma",
+          "UI testée par des joueurs"
         ]
       },
       {
@@ -203,33 +237,49 @@
       "year": "2026",
       "featured": true,
       "file": "orchestration_ia.luau",
-      "title": "Orchestration IA & architecture client-serveur",
-      "context": "Projet personnel (en cours) — jeu multijoueur, documentation sous Obsidian",
+      "title": "Jeu 3D multijoueur & orchestration IA",
+      "context": "Projet personnel (en cours) — jeu 3D multijoueur, de la modélisation au code serveur",
       "metric": {
-        "value": "145+",
-        "label": "modules typés"
+        "value": "185+",
+        "label": "modules Luau typés"
       },
+      "highlights": [
+        "J'ai connecté des API et conçu des skills sur mesure pour Claude, afin qu'il utilise et parcoure des sites web en autonomie : automatisation de mon workflow et récupération de ressources.",
+        "J'ai créé les interfaces (UI) du jeu et je les ai fait tester par de vrais joueurs, qui ont validé et apprécié l'ergonomie.",
+        "J'ai réalisé la modélisation 3D assistée par IA, optimisé les environnements et les maps, et implanté une IA comportementale dans les PNJ."
+      ],
       "points": [
-        "Développé un jeu multijoueur (en cours) : modélisation 3D assistée par IA, design d'interface (UI) et création/implantation d'IA comportementale dans les PNJ.",
-        "Workflow de développement assisté par IA : Claude Code guidé par des skills personnalisés (normes de code, sauvegarde et échanges, relecture de sécurité), serveurs MCP reliés à l'éditeur du jeu et à Blender, scripts CLI d'automatisation.",
-        "Architecture client-serveur modulaire de plus de 145 modules typés (Luau --!strict) : serveur autoritaire, butin, monnaie et combats validés côté serveur, un seul service autorisé à écrire chaque donnée sauvegardée.",
-        "Deux environnements (hub et expédition) qui partagent le même code commun, recopié par script puis contrôlé par empreinte (hash) de chaque module.",
-        "Sauvegarde des joueurs par DataStore, versionnée, avec migrations quand le format change.",
-        "Documentation technique structurée sous Obsidian : une note par système (sauvegarde, butin, interface, ennemis…), reliées entre elles comme le montre le graphe."
+        "Je pilote Claude Code avec des skills personnalisés (normes de code, sauvegarde et échanges, relecture de sécurité) et des serveurs MCP reliés à l'éditeur du jeu et à Blender.",
+        "J'ai conçu une architecture client-serveur de plus de 185 modules typés (Luau --!strict) : serveur autoritaire, butin, monnaie et combats validés côté serveur, un seul service autorisé à écrire chaque donnée sauvegardée.",
+        "Je fais tourner deux environnements (hub et expédition) sur le même code commun, recopié par script puis contrôlé par empreinte (hash) de chaque module.",
+        "Je sauvegarde les joueurs par DataStore, avec un format versionné et des migrations quand il change.",
+        "Je documente chaque système dans une note Obsidian (sauvegarde, butin, interface, ennemis…), reliée aux autres comme le montre le graphe."
       ],
       "stack": [
         "Claude Code",
+        "Skills sur mesure",
+        "API",
         "MCP",
         "Luau --!strict",
         "DataStore",
-        "Obsidian",
-        "Figma"
+        "Figma",
+        "Obsidian"
       ],
       "images": [
         {
+          "src": "/projects/jeu-menu-principal.webp",
+          "thumb": "/projects/jeu-menu-principal-thumb.webp",
+          "alt": "Menu principal du jeu que j'ai conçu : titre Runebound, boutons Jouer et Le Camp en cadres or et obsidienne, sur la vue en direct du Camp"
+        },
+        {
+          "src": "/projects/jeu-choix-expedition.webp",
+          "thumb": "/projects/jeu-choix-expedition-thumb.webp",
+          "alt": "Écran de choix d'expédition que j'ai conçu : carte du monde, trois niveaux de difficulté et escouade de quatre joueurs"
+        },
+        {
           "src": "/projects/obsidian-graphe-notes.webp",
           "thumb": "/projects/obsidian-graphe-notes-thumb.webp",
-          "alt": "Graphe Obsidian des notes techniques du projet, reliées autour de la note d'accueil"
+          "alt": "Graphe Obsidian de mes notes techniques, reliées autour de la note d'accueil"
         },
         {
           "src": "/projects/obsidian-graphe-global.webp",
@@ -244,36 +294,43 @@
       "year": "2026",
       "featured": true,
       "file": "environnements.blend",
-      "title": "Modélisation 3D & conception d'environnements sous Blender",
-      "context": "Projet personnel (en cours) — maps modulaires, arènes et modèles optimisés",
+      "title": "Modélisation 3D & conception des maps du jeu",
+      "context": "Projet personnel (en cours) — maps modulaires, arènes et modèles optimisés sous Blender",
       "metric": {
         "value": "55–75 k",
         "label": "triangles par secteur"
       },
+      "highlights": [
+        "Je modélise les maps avec l'aide de l'IA : relief, falaises, ravins et décor, assemblés aléatoirement à chaque partie.",
+        "J'optimise chaque environnement : 55 000 à 75 000 triangles par secteur, et un boss réduit de 500 000 à 19 500 triangles.",
+        "J'implante une IA comportementale dans les PNJ et les ennemis qui peuplent ces maps."
+      ],
       "points": [
-        "Maps modulaires de 260 × 220 à 500 × 400 studs (arène du boss comprise), reliées par des connecteurs sur une grille de 100 studs pour être assemblées aléatoirement à chaque partie.",
-        "Relief sculpté (falaises, ravins, plateaux) et sol découpé en 16 à 24 morceaux, chacun avec sa texture peinte de 1024 px ; collisions simplifiées en tuiles invisibles.",
-        "Budget tenu par secteur : 55 000 à 75 000 triangles, aucun maillage au-dessus de 20 000, arbres très allégés (180 à 260 triangles) pour la forêt lointaine.",
-        "Optimisation de modèles : boss réduit de 500 000 à 19 500 triangles, textures cuites (couleur, rugosité, normales), squelette et animations ajoutés.",
-        "Contrôles avant export (normales, lissage, UV, échelle) et rendus de vérification ; export FBX et envoi automatisés par scripts Python (bpy)."
+        "Je conçois des maps modulaires de 260 × 220 à 500 × 400 studs (arène du boss comprise), reliées par des connecteurs sur une grille de 100 studs pour être assemblées aléatoirement à chaque partie.",
+        "Je sculpte le relief (falaises, ravins, plateaux) et je découpe le sol en 16 à 24 morceaux, chacun avec sa texture peinte de 1024 px ; les collisions passent par des tuiles invisibles simplifiées.",
+        "Je tiens un budget par secteur : 55 000 à 75 000 triangles, aucun maillage au-dessus de 20 000, et des arbres très allégés (180 à 260 triangles) pour la forêt lointaine.",
+        "J'ai optimisé le boss de 500 000 à 19 500 triangles, avec des textures cuites (couleur, rugosité, normales), un squelette et des animations.",
+        "Je contrôle chaque modèle avant export (normales, lissage, UV, échelle) par des rendus de vérification, puis j'automatise l'export FBX et l'envoi par scripts Python (bpy).",
+        "Je vérifie le résultat en jeu, de jour comme de nuit, depuis la caméra du joueur."
       ],
       "stack": [
         "Blender",
+        "Modélisation assistée par IA",
         "Python (bpy)",
-        "Topologie",
+        "Optimisation",
         "Baking",
         "Export FBX"
       ],
       "images": [
         {
-          "src": "/projects/blender-secteur-depart.webp",
-          "thumb": "/projects/blender-secteur-depart-thumb.webp",
-          "alt": "Rendu Blender du secteur de départ : falaises, sentiers et ravin"
+          "src": "/projects/blender-foret-en-jeu.webp",
+          "thumb": "/projects/blender-foret-en-jeu-thumb.webp",
+          "alt": "La Forêt oubliée en jeu : ruines, sentier et falaises vus depuis une tyrolienne"
         },
         {
-          "src": "/projects/blender-secteur-ruines.webp",
-          "thumb": "/projects/blender-secteur-ruines-thumb.webp",
-          "alt": "Rendu Blender du secteur des ruines"
+          "src": "/projects/blender-secteur-pont.webp",
+          "thumb": "/projects/blender-secteur-pont-thumb.webp",
+          "alt": "Rendu Blender du secteur du pont envahi : rivière encaissée, îlots et tyroliennes"
         },
         {
           "src": "/projects/blender-secteur-cristaux.webp",
@@ -281,17 +338,22 @@
           "alt": "Rendu Blender du secteur des cristaux"
         },
         {
+          "src": "/projects/blender-secteur-gorge.webp",
+          "thumb": "/projects/blender-secteur-gorge-thumb.webp",
+          "alt": "Rendu Blender du secteur de la gorge : sentier en boucle et ravin"
+        },
+        {
           "src": "/projects/blender-arene-boss.webp",
           "thumb": "/projects/blender-arene-boss-thumb.webp",
           "alt": "Rendu Blender de l'arène du boss"
         },
         {
-          "src": "/projects/blender-plan-annote.webp",
-          "thumb": "/projects/blender-plan-annote-thumb.webp",
-          "alt": "Plan annoté du secteur de départ : dimensions, connecteurs, mécaniques et budget de triangles"
+          "src": "/projects/blender-plan-annote-pont.webp",
+          "thumb": "/projects/blender-plan-annote-pont-thumb.webp",
+          "alt": "Plan annoté du secteur du pont envahi : dimensions, connecteurs, tyroliennes, apparitions d'ennemis et budget de triangles"
         }
       ],
-      "credit": "Décor : pièces de deux packs Fab, découpées, allégées et assemblées. Boss : « Forest monster » de Catarinaz (Sketchfab, CC BY 4.0), optimisé."
+      "credit": "Décor : pièces de packs de décor (dont deux packs Fab) que j'ai découpées, allégées et assemblées. Boss : « Forest monster » de Catarinaz (Sketchfab, CC BY 4.0), que j'ai optimisé."
     },
     {
       "id": "agents",
@@ -299,10 +361,10 @@
       "title": "Configuration d'agents IA & Intégration d'API",
       "context": "Projet personnel — github.com/mael24bnj",
       "points": [
-        "Configuré des environnements multi-LLM (Claude Code, API Anthropic et OpenAI) et connecté des agents IA à des services externes.",
-        "Transformé des sites web en interfaces et API exploitables par des agents IA pour automatiser des tâches.",
-        "Géré les clés API, les appels HTTP/REST et les variables d'environnement.",
-        "Routage des requêtes vers plusieurs API d'IA et automatisation de tâches en ligne de commande."
+        "J'ai configuré des environnements multi-LLM (Claude Code, API Anthropic et OpenAI) et connecté des agents IA à des services externes.",
+        "J'ai transformé des sites web en interfaces et API exploitables par des agents IA pour automatiser des tâches.",
+        "Je gère les clés API, les appels HTTP/REST et les variables d'environnement.",
+        "Je route les requêtes vers plusieurs API d'IA et j'automatise des tâches en ligne de commande."
       ],
       "stack": [
         "Claude Code",
@@ -331,9 +393,9 @@
         "label": "tables liées"
       },
       "points": [
-        "Modélisé et implémenté une base de données relationnelle PostgreSQL (environ 10 tables liées) à partir de données hospitalières brutes, en conformité RGPD (anonymisation des données patients).",
-        "Nettoyé et fiabilisé plusieurs milliers d'enregistrements médicaux (doublons, valeurs manquantes, formats incohérents) avec SQL et Python.",
-        "Rédigé des requêtes SQL complexes (jointures multiples, agrégations, sous-requêtes) pour calculer des indicateurs d'activité hospitalière."
+        "J'ai modélisé et implémenté une base PostgreSQL d'environ 10 tables liées à partir de données hospitalières brutes, en conformité RGPD (anonymisation des données patients).",
+        "J'ai nettoyé et fiabilisé plusieurs milliers d'enregistrements médicaux (doublons, valeurs manquantes, formats incohérents) avec SQL et Python.",
+        "J'ai rédigé des requêtes SQL complexes (jointures multiples, agrégations, sous-requêtes) pour calculer des indicateurs d'activité hospitalière."
       ],
       "stack": [
         "PostgreSQL",
@@ -353,13 +415,13 @@
       "title": "Modélisation et pipeline PostgreSQL (bornes IRVE)",
       "context": "SAÉ 2.01, BUT Science des Données — jeu de données public des bornes de recharge",
       "metric": {
-        "value": "150 000+",
+        "value": "150 000+",
         "label": "enregistrements"
       },
       "points": [
-        "Conception de l'architecture (modèle entité-association et schéma relationnel en 3FN) et peuplement de la base avec 150 000 lignes.",
-        "Filtres SQL stricts pour isoler les données corrompues, gestion des erreurs de saisie et nettoyage de la base.",
-        "Graphiques Metabase pour analyser et commenter les données."
+        "J'ai conçu l'architecture (modèle entité-association, schéma relationnel en 3FN) et peuplé la base avec 150 000 lignes.",
+        "J'ai écrit des filtres SQL stricts pour isoler les données corrompues, corriger les erreurs de saisie et nettoyer la base.",
+        "J'ai réalisé des graphiques Metabase pour analyser et commenter les données."
       ],
       "stack": [
         "PostgreSQL",
@@ -370,7 +432,7 @@
         {
           "src": "/projects/irve-schema.webp",
           "thumb": "/projects/irve-schema.webp",
-          "alt": "Schéma relationnel de la base IRVE"
+          "alt": "Schéma relationnel de ma base IRVE"
         }
       ]
     },
@@ -380,10 +442,10 @@
       "title": "Analyse démographique territoriale",
       "context": "Projet académique, BUT Science des Données — Données publiques INSEE (SAÉ 2.04)",
       "points": [
-        "Traité et croisé des jeux de données publics INSEE (plusieurs dizaines de milliers de lignes) avec Python (pandas) et R.",
-        "Conçu des tableaux de bord interactifs sous Metabase et Tableau Software pour comparer les indicateurs démographiques par territoire.",
-        "Produit des statistiques descriptives et automatisé l'import et le nettoyage par scripts pour une analyse reproductible.",
-        "Analyse de la population jeune : calcul du TVAM et cartographie pour vérifier des hypothèses socio-économiques."
+        "J'ai traité et croisé des jeux de données publics INSEE (plusieurs dizaines de milliers de lignes) avec Python (pandas) et R.",
+        "J'ai conçu des tableaux de bord interactifs sous Metabase et Tableau Software pour comparer les indicateurs démographiques par territoire.",
+        "J'ai produit des statistiques descriptives et automatisé l'import et le nettoyage par scripts, pour une analyse reproductible.",
+        "J'ai analysé la population jeune : calcul du TVAM et cartographie pour vérifier des hypothèses socio-économiques."
       ],
       "stack": [
         "Python",
@@ -402,9 +464,9 @@
       "title": "Portfolio web & Stick Clash",
       "context": "Projets personnels — portfolio-mael-bnj.netlify.app — stickclash.netlify.app",
       "points": [
-        "Conçu et déployé sur Netlify un portfolio full stack (HTML, CSS, JavaScript) et Stick Clash, un jeu web de combat en JavaScript (boucle de jeu, collisions, contrôles clavier).",
-        "Ce site : refonte en React, TypeScript, Tailwind CSS et Framer Motion (notebook interactif, bascule de profil, section animée au défilement).",
-        "Stick Clash : boucle d'animation prototypée avec l'aide de l'IA, puis débogage manuel approfondi de la logique et des collisions."
+        "J'ai conçu et déployé sur Netlify un portfolio full stack (HTML, CSS, JavaScript) et Stick Clash, un jeu web de combat en JavaScript (boucle de jeu, collisions, contrôles clavier).",
+        "J'ai refait ce site en React, TypeScript, Tailwind CSS et Framer Motion : notebook interactif, bascule de profil, section animée au défilement.",
+        "Pour Stick Clash, j'ai prototypé la boucle d'animation avec l'aide de l'IA, puis débogué à la main la logique et les collisions."
       ],
       "stack": [
         "HTML",
@@ -436,8 +498,8 @@
       "title": "Dataviz : Village des Trois Âges",
       "context": "SAÉ 2.06 — traiter, analyser, valoriser",
       "points": [
-        "Reporting complet et datavisualisation.",
-        "Tableau pour valider l'impact du projet sur des données d'infrastructures locales."
+        "J'ai réalisé un reporting complet et des datavisualisations.",
+        "J'ai utilisé Tableau pour valider l'impact du projet sur des données d'infrastructures locales."
       ],
       "stack": [
         "Tableau",
@@ -454,8 +516,8 @@
       "title": "Statistiques inférentielles et simulation R",
       "context": "SAÉ 2.02 — traiter, analyser",
       "points": [
-        "Calcul d'intervalles de confiance et échantillonnage sur données INSEE.",
-        "Automatisation de simulations par boucles."
+        "J'ai calculé des intervalles de confiance et réalisé des échantillonnages sur données INSEE.",
+        "J'ai automatisé des simulations par boucles."
       ],
       "stack": [
         "R",
@@ -471,8 +533,8 @@
       "title": "Programmation Python",
       "context": "SAÉ 1.02 — traiter",
       "points": [
-        "Traduction de besoins métiers en lignes de code.",
-        "Développement d'une logique algorithmique robuste."
+        "J'ai traduit des besoins métiers en lignes de code.",
+        "J'ai développé une logique algorithmique robuste."
       ],
       "stack": [
         "Python"
@@ -487,8 +549,8 @@
       "title": "Analyse et requêtage SQL",
       "context": "SAÉ 1.01 — traiter",
       "points": [
-        "Extraction d'informations dans de grandes bases de données.",
-        "Requêtes complexes multi-tables."
+        "J'ai extrait des informations de grandes bases de données.",
+        "J'ai écrit des requêtes complexes multi-tables."
       ],
       "stack": [
         "SQL",
@@ -504,8 +566,8 @@
       "title": "Analyse statistique",
       "context": "SAÉ 1.06 — analyser",
       "points": [
-        "Analyse de corrélation entre variables quantitatives et qualitatives.",
-        "Interprétation statistique des phénomènes."
+        "J'ai analysé les corrélations entre variables quantitatives et qualitatives.",
+        "J'ai interprété statistiquement les phénomènes observés."
       ],
       "stack": [
         "Statistiques",
@@ -521,8 +583,8 @@
       "title": "Analyse de rentabilité",
       "context": "SAÉ 2.05 — analyser, valoriser",
       "points": [
-        "Manipulation de comptes de résultat et calcul des coûts de production.",
-        "Détermination des seuils de rentabilité."
+        "J'ai manipulé des comptes de résultat et calculé des coûts de production.",
+        "J'ai déterminé des seuils de rentabilité."
       ],
       "stack": [
         "Excel",
@@ -538,8 +600,8 @@
       "title": "Dashboarding Excel",
       "context": "SAÉ 1.03 — traiter, valoriser",
       "points": [
-        "Fonctions Excel avancées.",
-        "Présentation des données pour une visualisation professionnelle."
+        "J'ai utilisé les fonctions avancées d'Excel.",
+        "J'ai mis en forme les données pour une visualisation professionnelle."
       ],
       "stack": [
         "Excel",
@@ -555,8 +617,8 @@
       "title": "Écosystème data (Axone Data)",
       "context": "SAÉ 1.04 — analyser, valoriser",
       "points": [
-        "Analyse stratégique du marché et des points faibles des concurrents.",
-        "Présentation synthétique."
+        "J'ai analysé le marché et les points faibles des concurrents.",
+        "J'ai présenté le résultat dans une synthèse courte."
       ],
       "stack": [
         "Analyse stratégique"
@@ -571,8 +633,8 @@
       "title": "Analyse territoriale de Lyon (projet en anglais)",
       "context": "SAÉ 1.05 — analyser, valoriser",
       "points": [
-        "Synthèse de données géographiques et économiques sur la Métropole de Lyon.",
-        "Poster et présentation orale de 4 minutes devant un public anglophone."
+        "J'ai synthétisé des données géographiques et économiques sur la Métropole de Lyon.",
+        "J'ai réalisé un poster et une présentation orale de 4 minutes devant un public anglophone."
       ],
       "stack": [
         "Synthèse de données",
@@ -582,7 +644,7 @@
         {
           "src": "/projects/sae105-poster.webp",
           "thumb": "/projects/sae105-poster.webp",
-          "alt": "Poster de la SAÉ 1.05 sur la Métropole de Lyon"
+          "alt": "Mon poster de la SAÉ 1.05 sur la Métropole de Lyon"
         }
       ],
       "featured": false
@@ -595,8 +657,8 @@
       "title": "Immersion professionnelle : équipe data et IA",
       "context": "SAÉ 2.07 — valoriser",
       "points": [
-        "Entretien de 32 minutes en visio avec une Product Owner du CISIRH, préparé à l'avance.",
-        "Synthèse des pratiques d'une équipe data et de l'impact de l'IA sur ses méthodes de travail."
+        "J'ai mené un entretien de 32 minutes en visio avec une Product Owner du CISIRH, que j'avais préparé à l'avance.",
+        "J'en ai tiré une synthèse des pratiques d'une équipe data et de l'impact de l'IA sur ses méthodes de travail."
       ],
       "stack": [
         "Communication",
@@ -606,7 +668,7 @@
         {
           "src": "/projects/sae207-interview.webp",
           "thumb": "/projects/sae207-interview.webp",
-          "alt": "Capture de l'entretien de la SAÉ 2.07"
+          "alt": "Capture de mon entretien de la SAÉ 2.07"
         }
       ],
       "featured": false

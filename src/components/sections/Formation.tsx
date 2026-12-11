@@ -7,7 +7,7 @@ import { portfolio } from '@/hooks/usePortfolio'
 
 export function Formation() {
   return (
-    <NotebookSection id="formation" title="Formation">
+    <NotebookSection id="formation" title="Ma formation">
       <Cell n={3} code={'formation.sort_values("annees", ascending=False)'}>
         <FormationTable />
       </Cell>
@@ -20,7 +20,7 @@ function FormationTable() {
   const { education } = portfolio
 
   return (
-    <div className="overflow-hidden rounded-md border border-rule">
+    <div className="overflow-hidden rounded-md border border-rule bg-cell/40">
       <div
         aria-hidden="true"
         className="hidden grid-cols-[2.5rem_8rem_minmax(0,1fr)] border-b border-rule bg-cell px-4 py-2 font-mono text-xs text-prompt sm:grid"
@@ -43,7 +43,7 @@ function FormationTable() {
             <div className="min-w-0">
               <p className="font-medium text-paper">{e.title}</p>
               {e.school && <p className="text-sm text-muted">{e.school}</p>}
-              {e.note && <p className={`mt-1.5 text-sm ${e.current ? 'text-accent' : 'text-paper/80'}`}>{e.note}</p>}
+              {e.note && <p className={`mt-1.5 text-sm leading-relaxed ${e.current ? 'text-accent' : 'text-paper/80'}`}>{e.note}</p>}
             </div>
           </motion.li>
         ))}

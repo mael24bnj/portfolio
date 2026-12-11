@@ -8,7 +8,7 @@ import { portfolio } from '@/hooks/usePortfolio'
 
 export function Profil() {
   return (
-    <NotebookSection id="profil" title="Profil professionnel">
+    <NotebookSection id="profil" title="Mon profil">
       <Cell n={2} code={'print(mael.profil_professionnel)\nmael.qualites'}>
         <ProfilOutput />
       </Cell>
@@ -32,16 +32,17 @@ function ProfilOutput() {
           exit={{ opacity: 0, y: -10 }}
           transition={SPRING}
         >
-          <p className="max-w-[68ch] text-base leading-relaxed text-paper/90 sm:text-lg">{summaries[mode]}</p>
-          <p className="mt-6 font-mono text-sm leading-7 text-paper">
+          <div className="prose-notebook max-w-[66ch] text-base leading-[1.8] text-paper/90 sm:text-[17px]">
+            {summaries[mode].map((paragraph, i) => (
+              <motion.p key={paragraph} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ ...SPRING, delay: 0.05 + i * 0.09 }}>
+                {paragraph}
+              </motion.p>
+            ))}
+          </div>
+          <p className="mt-7 font-mono text-sm leading-7 text-paper">
             <span className="text-prompt">[</span>
             {list.map((q, i) => (
-              <motion.span
-                key={q}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.15 + i * 0.12 }}
-              >
+              <motion.span key={q} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 + i * 0.12 }}>
                 <span className="tok-str">'{q}'</span>
                 {i < list.length - 1 && <span className="text-prompt">, </span>}
               </motion.span>

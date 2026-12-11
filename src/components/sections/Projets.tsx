@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion'
 import { Cell } from '@/components/notebook/Cell'
 import { SPRING } from '@/components/notebook/motion'
@@ -48,11 +49,11 @@ export function Projets() {
   return (
     <NotebookSection
       id="projets"
-      title="Projets techniques & réalisations clés"
-      lead="Les projets hybrides apparaissent dans les deux onglets. Chaque carte s'ouvre sur le détail et les visuels."
+      title="Mes projets & réalisations clés"
+      lead="Cliquez sur une carte pour voir le détail et les visuels. Mes projets hybrides (data et IA) apparaissent dans les deux onglets."
     >
       <Cell n={5} code={current.code}>
-        <div role="group" aria-label="Filtrer les projets" className="mb-6 inline-flex rounded-md border border-rule bg-cell p-1">
+        <div role="group" aria-label="Filtrer les projets" className="mb-6 flex w-full max-w-full overflow-x-auto rounded-md border border-rule bg-cell p-1 sm:inline-flex sm:w-auto">
           {TABS.map((t) => {
             const count = projects.filter((p) => matchesTab(p, t.id)).length
             const active = t.id === tab
@@ -62,7 +63,7 @@ export function Projets() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setOverride({ mode, tab: t.id })}
-                className={`relative rounded px-3 py-1.5 font-mono text-sm whitespace-nowrap transition-colors sm:px-3.5 ${active ? 'text-ink' : 'text-muted hover:text-paper'}`}
+                className={`relative min-h-10 flex-1 rounded px-2 py-1.5 font-mono text-[13px] whitespace-nowrap transition-colors sm:min-h-0 sm:flex-none sm:px-3.5 sm:text-sm ${active ? 'text-ink' : 'text-muted hover:text-paper'}`}
               >
                 {active && <motion.span layoutId="projets-onglet" transition={SPRING} className="absolute inset-0 rounded bg-accent" />}
                 <span className="relative">
@@ -88,7 +89,7 @@ export function Projets() {
                 <span aria-hidden="true" className="mr-2 text-prompt">
                   ###
                 </span>
-                Autres projets et travaux du BUT
+                Mes autres projets et travaux du BUT
               </h3>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 <AnimatePresence mode="popLayout">
@@ -102,7 +103,11 @@ export function Projets() {
         </LayoutGroup>
       </Cell>
 
-      <AnimatePresence>{open && <ProjectModal key={open.id} project={open} onClose={closeProject} />}</AnimatePresence>
+      {/* Rendue à la racine du document : la section animée au défilement ne décale pas la fenêtre. */}
+      {createPortal(
+        <AnimatePresence>{open && <ProjectModal key={open.id} project={open} onClose={closeProject} />}</AnimatePresence>,
+        document.body,
+      )}
     </NotebookSection>
   )
 }

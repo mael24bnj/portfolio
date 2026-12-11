@@ -23,9 +23,10 @@ function highlight(code: string): ReactNode[] {
   return out
 }
 
+/** Sur téléphone, les longues lignes passent à la ligne au lieu de défiler à l'horizontale. */
 export function Code({ code, caret = false }: { code: string; caret?: boolean }) {
   return (
-    <pre className="overflow-x-auto font-mono text-[13px] leading-6 text-paper sm:text-sm">
+    <pre className="font-mono text-[13px] leading-6 whitespace-pre-wrap text-paper [overflow-wrap:anywhere] sm:overflow-x-auto sm:text-sm sm:whitespace-pre sm:[overflow-wrap:normal]">
       <code>
         {highlight(code)}
         {caret && (

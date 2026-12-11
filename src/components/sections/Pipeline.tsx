@@ -44,7 +44,7 @@ export function Pipeline() {
 function Heading() {
   return (
     <>
-      <h2 id="pipeline-titre" className="font-mono text-2xl font-bold tracking-tight text-paper sm:text-3xl">
+      <h2 id="pipeline-titre" className="font-mono text-[1.6rem] leading-tight font-bold tracking-tight text-paper sm:text-3xl">
         <span aria-hidden="true" className="mr-3 text-prompt">
           ##
         </span>

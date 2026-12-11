@@ -56,7 +56,7 @@ export function ProjectModal({ project: p, onClose }: { project: Project; onClos
 
   return (
     <motion.div
-      className="fixed inset-0 z-[70] flex items-end justify-center bg-ink/80 p-0 backdrop-blur-sm sm:items-center sm:p-6"
+      className="fixed inset-0 z-[70] flex items-end justify-center bg-ink-deep/80 p-0 backdrop-blur-sm sm:items-center sm:p-6"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -73,7 +73,7 @@ export function ProjectModal({ project: p, onClose }: { project: Project; onClos
         transition={SOFT_SPRING}
         className="relative max-h-[92dvh] w-full max-w-3xl overflow-y-auto rounded-t-xl border border-rule bg-cell shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] sm:rounded-xl"
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-rule bg-cell/95 px-5 py-3 backdrop-blur">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-rule bg-cell/95 px-4 py-2.5 backdrop-blur sm:px-5 sm:py-3">
           <span className="flex min-w-0 items-center gap-3">
             <span className="truncate font-mono text-xs text-prompt">{p.file}</span>
             <TagBadge tag={p.tag} />
@@ -83,17 +83,17 @@ export function ProjectModal({ project: p, onClose }: { project: Project; onClos
             type="button"
             onClick={onClose}
             aria-label="Fermer le détail du projet"
-            className="grid size-9 shrink-0 place-items-center rounded-md border border-rule text-muted transition-colors hover:border-accent hover:text-accent"
+            className="grid size-11 shrink-0 place-items-center rounded-md border border-rule text-muted transition-colors hover:border-accent hover:text-accent sm:size-9"
           >
             <X size={17} />
           </button>
         </div>
 
-        <div className="px-5 pt-5 pb-7 sm:px-7">
-          <h2 id={titleId} className="text-2xl font-semibold text-paper">
+        <div className="px-4 pt-5 pb-8 sm:px-7">
+          <h2 id={titleId} className="text-[1.4rem] leading-snug font-semibold text-paper sm:text-2xl">
             {p.title}
           </h2>
-          <p className="mt-1.5 text-sm text-muted">
+          <p className="mt-2 text-sm leading-relaxed text-muted">
             {p.context} <span className="font-mono text-prompt">({p.year})</span>
           </p>
 
@@ -102,6 +102,33 @@ export function ProjectModal({ project: p, onClose }: { project: Project; onClos
               <span className="text-2xl font-bold text-accent">{p.metric.value}</span>{' '}
               <span className="text-sm text-prompt">{p.metric.label}</span>
             </p>
+          )}
+
+          {p.highlights && p.highlights.length > 0 && (
+            <section aria-label="Points clés" className="mt-6 rounded-md border border-accent/30 bg-accent/[0.06] p-4 sm:p-5">
+              <h3 className="font-mono text-sm text-accent">
+                <span aria-hidden="true" className="mr-1.5 text-prompt">
+                  ###
+                </span>
+                Points clés
+              </h3>
+              <ul className="mt-3 space-y-3 text-[15px] leading-[1.75] text-paper">
+                {p.highlights.map((h, i) => (
+                  <motion.li
+                    key={h}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ ...SPRING, delay: 0.08 + i * 0.06 }}
+                    className="grid grid-cols-[1.1rem_minmax(0,1fr)]"
+                  >
+                    <span aria-hidden="true" className="font-mono text-accent">
+                      ›
+                    </span>
+                    <span>{h}</span>
+                  </motion.li>
+                ))}
+              </ul>
+            </section>
           )}
 
           {images.length > 0 && (
@@ -131,7 +158,15 @@ export function ProjectModal({ project: p, onClose }: { project: Project; onClos
             </ul>
           )}
 
-          <ul className="mt-6 space-y-2.5 text-[15px] leading-relaxed text-paper/90">
+          {p.highlights && p.highlights.length > 0 && (
+            <h3 className="mt-7 font-mono text-sm text-paper">
+              <span aria-hidden="true" className="mr-1.5 text-prompt">
+                ###
+              </span>
+              En détail
+            </h3>
+          )}
+          <ul className={`space-y-3 text-[15px] leading-[1.75] text-paper/90 ${p.highlights?.length ? 'mt-3' : 'mt-6'}`}>
             {p.points.map((pt, i) => (
               <motion.li
                 key={pt}

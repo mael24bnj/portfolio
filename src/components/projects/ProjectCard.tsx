@@ -58,7 +58,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
         style={reduce ? undefined : { rotateX, rotateY }}
         whileTap={{ scale: 0.985 }}
         aria-haspopup="dialog"
-        className="group relative flex h-full w-full flex-col overflow-hidden rounded-lg border border-rule bg-cell text-left transition-colors duration-300 hover:border-accent/60"
+        className="group relative flex h-full w-full flex-col overflow-hidden rounded-lg border border-rule bg-cell text-left card-lift hover:border-accent/60"
       >
         <motion.span
           aria-hidden="true"
@@ -93,6 +93,19 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
           </span>
           <span className="mt-1 line-clamp-2 block text-sm leading-relaxed text-muted">{p.context}</span>
 
+          {p.featured && p.highlights && (
+            <span className="mt-3.5 block space-y-2">
+              {p.highlights.map((h) => (
+                <span key={h} className="grid grid-cols-[1rem_minmax(0,1fr)] text-[13.5px] leading-relaxed text-paper/85">
+                  <span aria-hidden="true" className="font-mono text-accent">
+                    ›
+                  </span>
+                  <span>{h}</span>
+                </span>
+              ))}
+            </span>
+          )}
+
           {p.metric && (
             <span className="mt-3 flex items-baseline gap-2 font-mono">
               <span className="text-xl font-bold text-accent">{p.metric.value}</span>
@@ -103,7 +116,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
           <span className="mt-auto flex items-end justify-between gap-3 pt-4">
             <span className="flex flex-wrap gap-1.5">
               {p.stack.slice(0, p.featured ? 5 : 3).map((s) => (
-                <span key={s} className="rounded border border-rule bg-cell-raised px-1.5 py-0.5 font-mono text-[11px] text-paper/85">
+                <span key={s} className="chip px-1.5 text-[11px]">
                   {s}
                 </span>
               ))}

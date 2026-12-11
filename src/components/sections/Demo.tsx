@@ -18,8 +18,8 @@ export function Demo() {
       title="Démo interactive"
       lead={
         mode === 'dev_ia'
-          ? "Posez une question à un agent qui appelle des outils pour lire les données de ce site. Choisir une question exécute la cellule ; « Exécuter » la relance."
-          : 'Explorez les données de ce portfolio comme dans pandas : choisissez un regroupement et un filtre, la cellule se relance.'
+          ? "Posez-moi une question : un agent appelle des outils pour lire les données de ce site et vous répond en mon nom. Choisir une question exécute la cellule ; « Exécuter » la relance."
+          : 'Explorez les données de mon portfolio comme dans pandas : choisissez un regroupement et un filtre, la cellule se relance.'
       }
     >
       {mode === 'dev_ia' ? <AgentDemo /> : <DataDemo />}
@@ -35,67 +35,107 @@ interface ToolCall {
   result: string
 }
 
+/** Une réponse est une suite de paragraphes et de listes à puces, jamais un bloc compact. */
+type Block = { kind: 'p'; text: string } | { kind: 'ul'; items: string[] }
+
 interface Question {
   id: string
   label: string
   prompt: string
   tools: ToolCall[]
-  answer: string
+  answer: Block[]
 }
+
+const p = (text: string): Block => ({ kind: 'p', text })
+const ul = (items: string[]): Block => ({ kind: 'ul', items })
 
 function buildQuestions(): Question[] {
   const { profile, education, projects } = portfolio
-  const iaProjects = projects.filter((p) => matchesTab(p, 'dev_ia'))
-  const orchestration = projects.find((p) => p.id === 'orchestration')
-  const dataProjects = projects.filter((p) => matchesTab(p, 'data'))
+  const iaProjects = projects.filter((x) => matchesTab(x, 'dev_ia'))
+  const dataProjects = projects.filter((x) => matchesTab(x, 'data'))
+  const game = projects.find((x) => x.id === 'orchestration')
+  const maps = projects.find((x) => x.id === 'blender')
+  const email = profile.links.find((l) => l.kind === 'email')?.display ?? ''
+  const withMetric = (x: (typeof projects)[number]) => (x.metric ? `${x.title} (${x.metric.value} ${x.metric.label})` : x.title)
 
   return [
     {
       id: 'projets-ia',
-      label: 'Quels projets en IA ?',
-      prompt: 'Quels sont les projets de Maël en IA ?',
+      label: 'Tes projets en IA ?',
+      prompt: 'Quels sont tes projets en IA ?',
       tools: [
         { name: 'lire_profil', args: '', result: `1 profil, ${profile.roles.dev_ia}` },
         { name: 'chercher_projets', args: 'tag="dev_ia"', result: `${iaProjects.length} projets (hybrides compris)` },
       ],
-      answer:
-        `Maël a ${iaProjects.length} projets côté développement et IA : ${iaProjects.map((p) => `« ${p.title} »`).join(', ')}. ` +
-        (orchestration?.metric
-          ? `Le plus complet est « ${orchestration.title} » : Claude Code guidé par des skills, serveurs MCP et ${orchestration.metric.value} ${orchestration.metric.label}.`
-          : ''),
+      answer: [
+        p(`J'ai ${iaProjects.length} projets côté développement et IA :`),
+        ul(iaProjects.map(withMetric)),
+        p(
+          game
+            ? `Le plus complet est « ${game.title} » : je pilote Claude Code avec des skills sur mesure et des serveurs MCP, sur une architecture de ${game.metric?.value ?? ''} ${game.metric?.label ?? 'modules'}.`
+            : 'Le détail de chacun est dans la section Projets.',
+        ),
+      ],
+    },
+    {
+      id: 'jeu',
+      label: 'Ton jeu 3D ?',
+      prompt: 'Parle-moi de ton jeu 3D.',
+      tools: [
+        { name: 'lire_projet', args: 'id="orchestration"', result: game ? `${game.highlights?.length ?? 0} points clés` : 'introuvable' },
+        { name: 'lire_projet', args: 'id="blender"', result: maps ? `${maps.images?.length ?? 0} visuels de maps` : 'introuvable' },
+      ],
+      answer: [
+        p("Je développe un jeu 3D multijoueur (en cours), de la modélisation des maps jusqu'au code serveur. Mes trois points clés :"),
+        ul(game?.highlights ?? []),
+        p(
+          `Côté maps, je tiens un budget de ${maps?.metric ? `${maps.metric.value} ${maps.metric.label}` : 'triangles serré'} et je vérifie chaque secteur en jeu. Les visuels sont dans la section Projets.`,
+        ),
+      ],
     },
     {
       id: 'data',
       label: 'Et côté data ?',
-      prompt: "Qu'a-t-il fait en analyse de données ?",
+      prompt: "Qu'as-tu fait en analyse de données ?",
       tools: [
         { name: 'chercher_projets', args: 'tag="data"', result: `${dataProjects.length} projets (hybrides compris)` },
         { name: 'trier', args: 'par="mise_en_avant"', result: 'ok' },
       ],
-      answer:
-        `${dataProjects.length} projets touchent à la donnée. Les principaux : ` +
-        dataProjects
-          .filter((p) => p.featured)
-          .map((p) => (p.metric ? `« ${p.title} » (${p.metric.value} ${p.metric.label})` : `« ${p.title} »`))
-          .join(', ') +
-        '.',
+      answer: [
+        p(`${dataProjects.length} de mes projets touchent à la donnée. Les principaux :`),
+        ul(dataProjects.filter((x) => x.featured).map(withMetric)),
+        p('Je tiens toute la chaîne : collecte, nettoyage, modélisation SQL, analyse en Python et R, puis tableaux de bord.'),
+      ],
     },
     {
       id: 'formation',
-      label: 'Quelle formation ?',
-      prompt: 'Quelle formation suit-il ?',
+      label: 'Ta formation ?',
+      prompt: 'Quelle formation suis-tu ?',
       tools: [{ name: 'lire_formation', args: '', result: `${education.length} formations` }],
-      answer: education.map((e) => `${e.title}${e.school ? `, ${e.school}` : ''} (${e.years})${e.note ? ` : ${e.note.toLowerCase()}` : ''}`).join('. ') + '.',
+      answer: [
+        p('Mon parcours, du plus récent au plus ancien :'),
+        ul(education.map((e) => `${e.title}${e.school ? `, ${e.school}` : ''} (${e.years.replace(/\s/g, '')})${e.note ? ` : ${e.note.charAt(0).toLowerCase()}${e.note.slice(1)}` : ''}`)),
+        p("Je suis aujourd'hui en formation chez Studi et je cherche l'entreprise qui m'accueillera en alternance."),
+      ],
     },
     {
       id: 'dispo',
-      label: 'Est-il disponible ?',
-      prompt: 'Est-il disponible pour une alternance ?',
+      label: 'Quelle est ta disponibilité ?',
+      prompt: 'Quelle est ta disponibilité pour une alternance ?',
       tools: [
         { name: 'lire_profil', args: '', result: '1 profil' },
-        { name: 'verifier_disponibilite', args: '', result: profile.availability },
+        { name: 'verifier_disponibilite', args: '', result: profile.availability.toLowerCase() },
       ],
-      answer: `Oui : il cherche une ${profile.search.toLowerCase()}, disponibilité ${profile.availability}. Il est basé à ${profile.location}, mobilité ${profile.mobility}. Contact : ${profile.links.find((l) => l.kind === 'email')?.display ?? ''}.`,
+      answer: [
+        p('Je suis disponible immédiatement.'),
+        ul([
+          `Je recherche : ${profile.search}`,
+          `Rythme : ${profile.rhythm}`,
+          `Lieu : ${profile.location}, mobile en ${profile.mobility}`,
+          `Contact : ${email}`,
+        ]),
+        p("Le plus simple : m'écrire depuis la section Contact, ou télécharger mon CV en haut de page."),
+      ],
     },
   ]
 }
@@ -121,8 +161,8 @@ function AgentDemo() {
               setQid(x.id)
               setSignal((s) => s + 1)
             }}
-            className={`rounded-md border px-3 py-1.5 font-mono text-sm transition-colors ${
-              x.id === qid ? 'border-accent bg-accent/10 text-accent' : 'border-rule text-muted hover:text-paper'
+            className={`min-h-11 rounded-md border px-3.5 py-2 font-mono text-sm transition-[color,border-color,background-color,transform] duration-200 hover:-translate-y-px sm:min-h-0 sm:py-1.5 ${
+              x.id === qid ? 'border-accent bg-accent/10 text-accent' : 'border-rule bg-cell/60 text-muted hover:border-accent/50 hover:text-paper'
             }`}
           >
             {x.label}
@@ -130,7 +170,7 @@ function AgentDemo() {
         ))}
       </div>
       <AgentTrace question={q} />
-      <p className="mt-4 text-xs text-prompt">
+      <p className="mt-4 text-xs leading-relaxed text-prompt">
         Simulation dans le navigateur : aucun appel réseau, l'agent lit uniquement les données de ce site.
       </p>
     </Cell>
@@ -142,14 +182,42 @@ function AgentTrace({ question }: { question: Question }) {
   return <AgentRun key={`${runId}-${question.id}`} question={question} active={finished} />
 }
 
-const TOOL_MS = 520
-const CHAR_MS = 14
+const TOOL_MS = 480
+/** Durée visée pour taper toute la réponse, quelle que soit sa longueur. */
+const ANSWER_MS = 3200
+
+/** Nombre de caractères de chaque morceau tapé (paragraphe ou puce), dans l'ordre. */
+function pieceLengths(blocks: Block[]): number[] {
+  return blocks.flatMap((b) => (b.kind === 'p' ? [b.text.length] : b.items.map((it) => it.length)))
+}
+
+interface Piece {
+  text: string
+  shown: string
+  /** Morceau en cours de frappe : le curseur s'y affiche. */
+  current: boolean
+}
+type RevealedBlock = ({ kind: 'p' } & Piece) | { kind: 'ul'; items: Piece[] }
+
+/** Répartit les caractères déjà tapés entre les paragraphes et les puces, dans l'ordre. */
+function reveal(blocks: Block[], chars: number, streaming: boolean): RevealedBlock[] {
+  let budget = chars
+  const take = (text: string): Piece => {
+    const shown = text.slice(0, Math.max(0, budget))
+    const current = streaming && budget > 0 && budget <= text.length
+    budget -= text.length
+    return { text, shown, current }
+  }
+  return blocks.map((b) => (b.kind === 'p' ? { kind: 'p', ...take(b.text) } : { kind: 'ul', items: b.items.map(take) }))
+}
 
 function AgentRun({ question, active }: { question: Question; active: boolean }) {
   const [step, setStep] = useState(0) // nombre d'outils terminés
   const [chars, setChars] = useState(0)
   const [durations] = useState(() => question.tools.map(() => 90 + Math.round(Math.random() * 260)))
   const toolsDone = step >= question.tools.length
+  const lengths = pieceLengths(question.answer)
+  const total = lengths.reduce((a, b) => a + b, 0)
 
   useEffect(() => {
     if (!active || toolsDone) return
@@ -159,23 +227,25 @@ function AgentRun({ question, active }: { question: Question; active: boolean })
 
   useEffect(() => {
     if (!active || !toolsDone) return
+    const msPerChar = Math.min(16, Math.max(4, ANSWER_MS / Math.max(1, total)))
     const start = performance.now()
-    const total = question.answer.length
     let id = 0
     const tick = () => {
-      const n = Math.min(total, Math.floor((performance.now() - start) / CHAR_MS))
+      const n = Math.min(total, Math.floor((performance.now() - start) / msPerChar))
       setChars(n)
       if (n < total) id = window.setTimeout(tick, 30)
     }
     tick()
     return () => window.clearTimeout(id)
-  }, [active, toolsDone, question.answer])
+  }, [active, toolsDone, total])
 
-  const streaming = toolsDone && chars < question.answer.length
+  const streaming = toolsDone && chars < total
+  const revealed = reveal(question.answer, chars, streaming)
+  const caret = <span aria-hidden="true" className="ml-0.5 inline-block h-4 w-2 translate-y-0.5 animate-pulse bg-accent" />
 
   return (
-    <div className="overflow-hidden rounded-md border border-rule bg-ink/60 font-mono text-[13px]" aria-live="polite">
-      <ol className="divide-y divide-rule/60">
+    <div className="overflow-hidden rounded-md border border-rule bg-ink-deep/70 font-mono text-[13px]">
+      <ol className="divide-y divide-rule/60" aria-label="Appels d'outils">
         {question.tools.map((t, i) => {
           const done = i < step
           const running = active && i === step
@@ -193,7 +263,7 @@ function AgentRun({ question, active }: { question: Question; active: boolean })
               ) : (
                 <LoaderCircle size={14} aria-hidden="true" className="animate-spin text-accent-2" />
               )}
-              <span className="text-paper">
+              <span className="break-all text-paper">
                 <span className="tok-fn">{t.name}</span>({t.args && <span className="tok-str">{t.args}</span>})
               </span>
               <span className="text-prompt">{done ? `→ ${t.result} · ${durations[i]} ms` : 'appel en cours…'}</span>
@@ -203,12 +273,49 @@ function AgentRun({ question, active }: { question: Question; active: boolean })
       </ol>
       {toolsDone && (
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="border-t border-rule bg-cell/70 px-4 py-4 font-sans text-[15px] leading-relaxed text-paper"
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3 }}
+          className="border-t border-rule bg-cell/80 px-4 py-5 font-sans text-[15px] leading-[1.75] text-paper sm:px-5"
         >
-          {question.answer.slice(0, chars)}
-          {streaming && <span aria-hidden="true" className="ml-0.5 inline-block h-4 w-2 translate-y-0.5 animate-pulse bg-accent" />}
+          {/* Version lue par les lecteurs d'écran : la réponse complète, annoncée une seule fois. */}
+          <div className="sr-only" aria-live="polite">
+            {question.answer.map((b, i) => (b.kind === 'p' ? <p key={i}>{b.text}</p> : <ul key={i}>{b.items.map((it) => <li key={it}>{it}</li>)}</ul>))}
+          </div>
+          <div aria-hidden="true" className="space-y-3.5">
+            {revealed.map((b, i) => {
+              if (b.kind === 'p') {
+                if (!b.shown) return null
+                return (
+                  <p key={i}>
+                    {b.shown}
+                    {b.current && caret}
+                  </p>
+                )
+              }
+              const items = b.items.filter((x) => x.shown)
+              if (!items.length) return null
+              return (
+                <ul key={i} className="space-y-2">
+                  {items.map(({ text, shown, current }) => (
+                    <motion.li
+                      key={text}
+                      initial={{ opacity: 0, x: -6 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="grid grid-cols-[1.1rem_minmax(0,1fr)] gap-1"
+                    >
+                      <span className="font-mono text-accent">›</span>
+                      <span>
+                        {shown}
+                        {current && caret}
+                      </span>
+                    </motion.li>
+                  ))}
+                </ul>
+              )
+            })}
+          </div>
         </motion.div>
       )}
     </div>
@@ -280,7 +387,7 @@ function Segmented<T extends string>({
             type="button"
             aria-pressed={o.id === value}
             onClick={() => onChange(o.id)}
-            className={`rounded px-2.5 py-1 font-mono text-xs transition-colors ${
+            className={`min-h-10 rounded px-3 py-2 font-mono text-xs transition-colors sm:min-h-0 sm:px-2.5 sm:py-1 ${
               o.id === value ? 'bg-accent text-ink' : 'text-muted hover:text-paper'
             }`}
           >

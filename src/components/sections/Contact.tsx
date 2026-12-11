@@ -1,91 +1,48 @@
-import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { Check, Copy } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { Cell } from '@/components/notebook/Cell'
 import { NotebookSection } from '@/components/notebook/NotebookSection'
-import { BrandIcon } from '@/components/ui'
+import { BrandIcon, CvButton, EmailActions } from '@/components/ui'
 import { portfolio } from '@/hooks/usePortfolio'
 
 export function Contact() {
-  const { links, availability } = portfolio.profile
-  const email = links.find((l) => l.kind === 'email')
-  const [copied, setCopied] = useState(false)
-
-  useEffect(() => {
-    if (!copied) return
-    const id = window.setTimeout(() => setCopied(false), 2200)
-    return () => window.clearTimeout(id)
-  }, [copied])
-
-  async function copyEmail() {
-    if (!email) return
-    try {
-      await navigator.clipboard.writeText(email.display)
-      setCopied(true)
-    } catch {
-      window.location.href = email.url
-    }
-  }
+  const { links, availability, rhythm } = portfolio.profile
 
   return (
-    <NotebookSection id="contact" title="Contact" lead={`Disponibilité : ${availability}.`}>
+    <NotebookSection
+      id="contact"
+      title="Me contacter"
+      lead={`Disponibilité : ${availability.toLowerCase()}. Rythme : ${rhythm}. Je réponds rapidement à chaque message.`}
+    >
       <Cell n={7} code={'mael.contacter()'}>
         <div className="max-w-2xl">
-          {email && (
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={email.url}
-                className="rounded-md bg-accent px-5 py-2.5 font-mono text-sm font-medium text-ink transition-[filter] hover:brightness-110"
-              >
-                Écrire un e-mail
-              </a>
-              <button
-                type="button"
-                onClick={copyEmail}
-                className="inline-flex items-center gap-2 rounded-md border border-rule px-4 py-2.5 font-mono text-sm text-paper transition-colors hover:border-accent hover:text-accent"
-              >
-                {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
-                {copied ? 'Adresse copiée' : "Copier l'adresse"}
-              </button>
-              <span className="sr-only" aria-live="polite">
-                {copied ? 'Adresse e-mail copiée' : ''}
-              </span>
-            </div>
-          )}
+          <EmailActions />
+          <div className="mt-3">
+            <CvButton variant="ghost" />
+          </div>
 
-          <ul className="mt-8 divide-y divide-rule overflow-hidden rounded-md border border-rule">
+          <ul className="mt-8 divide-y divide-rule overflow-hidden rounded-md border border-rule bg-cell/50">
             {links.map((l) => (
               <li key={l.kind}>
                 <a
                   href={l.url}
-                  {...(l.kind === 'email' ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
-                  className="flex items-center gap-4 px-4 py-3.5 transition-colors hover:bg-cell"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex min-h-14 items-center gap-4 px-4 py-3.5 transition-colors hover:bg-cell"
                 >
-                  <span className="text-muted">
+                  <span className="text-muted transition-colors group-hover:text-accent">
                     <BrandIcon kind={l.kind} size={18} />
                   </span>
                   <span className="hidden w-20 shrink-0 font-mono text-xs text-prompt sm:inline">{l.label}</span>
-                  <span className="min-w-0 truncate font-mono text-sm text-paper">{l.display}</span>
+                  <span className="min-w-0 flex-1 truncate font-mono text-sm text-paper">{l.display}</span>
+                  <ArrowUpRight
+                    size={16}
+                    aria-hidden="true"
+                    className="shrink-0 text-prompt transition-[color,transform] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+                  />
                 </a>
               </li>
             ))}
           </ul>
-
-          <AnimatePresence>
-            {copied && (
-              <motion.p
-                initial={{ opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                className="mt-4 font-mono text-xs text-accent"
-                aria-hidden="true"
-              >
-                {"'"}
-                {email?.display}
-                {"' copiée dans le presse-papiers"}
-              </motion.p>
-            )}
-          </AnimatePresence>
         </div>
       </Cell>
     </NotebookSection>

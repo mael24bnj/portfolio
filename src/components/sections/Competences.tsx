@@ -9,7 +9,7 @@ import { portfolio } from '@/hooks/usePortfolio'
 export function Competences() {
   const { mode } = useMode()
   return (
-    <NotebookSection id="competences" title="Compétences techniques">
+    <NotebookSection id="competences" title="Mes compétences techniques" lead="Les outils que j'utilise réellement dans mes projets, regroupés par domaine.">
       <Cell n={4} code={`competences["${mode}"].groupby("domaine").agg(list)`}>
         <SkillsTable />
       </Cell>
@@ -24,7 +24,7 @@ function SkillsTable() {
   const groups = portfolio.skills[mode]
 
   return (
-    <div className="overflow-hidden rounded-md border border-rule">
+    <div className="overflow-hidden rounded-md border border-rule bg-cell/40">
       <div
         aria-hidden="true"
         className="hidden grid-cols-[11rem_minmax(0,1fr)] border-b border-rule bg-cell px-4 py-2 font-mono text-xs text-prompt sm:grid"
@@ -39,7 +39,7 @@ function SkillsTable() {
             variants={itemVariants}
             transition={SPRING}
             key={group.domain}
-            className={`grid gap-2 px-4 py-3.5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-0 ${i > 0 ? 'border-t border-rule' : ''} ${
+            className={`grid gap-2.5 px-4 py-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-0 ${i > 0 ? 'border-t border-rule' : ''} ${
               i % 2 ? 'bg-cell/60' : ''
             }`}
           >
@@ -56,7 +56,7 @@ function SkillsTable() {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.8 }}
                     transition={SPRING}
-                    className="rounded border border-rule bg-cell-raised px-2 py-0.5 font-mono text-xs text-paper/90"
+                    className="chip cursor-default"
                   >
                     {item}
                   </motion.span>
